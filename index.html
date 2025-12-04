@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Enhanced ExploitZ3r0BOT - Advanced Bot Detection & Site Protection</title>
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Enhanced ExploitZ3r0BOT - Advanced Bot Detection & Site Protection"/>
+    <meta property="og:description" content="Mandatory captcha verification on every visit. Enhanced version with full site locking. Complete bot protection system by Riste aka ExploitZ3r0. No verification = No access."/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:image" content="https://cdn-ai.onspace.ai/onspace/project/screenshot/online/pre-site/9beiht.jpg"/>
+    <meta property="og:image:width" content="1200"/>
+    <meta property="og:image:height" content="630"/>
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="Enhanced ExploitZ3r0BOT - Advanced Bot Detection & Site Protection"/>
+    <meta name="twitter:description" content="Mandatory captcha verification on every visit. Enhanced version with full site locking. Complete bot protection system by Riste aka ExploitZ3r0. No verification = No access."/>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#EEF2FF',
+                            100: '#E0E7FF',
+                            500: '#6366F1',
+                            600: '#4F46E5',
+                            700: '#4338CA',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .checkbox-scale {
+            transition: transform 0.2s ease;
+        }
+        
+        .checkbox-scale:active {
+            transform: scale(0.95);
+        }
+        
+        .spinner {
+            border: 3px solid #f3f4f6;
+            border-top: 3px solid #DC2626;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes checkmark {
+            0% { stroke-dashoffset: 50; }
+            100% { stroke-dashoffset: 0; }
+        }
+        
+        .checkmark-animation {
+            stroke-dasharray: 50;
+            stroke-dashoffset: 50;
+            animation: checkmark 0.4s ease forwards;
+        }
+        
+        .blocked-overlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: blockSlideIn 0.5s ease;
+        }
+        
+        @keyframes blockSlideIn {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+        
+        .shake {
+            animation: shake 0.5s ease;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        .pulse-ring {
+            animation: pulseRing 2s ease infinite;
+        }
+        
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.7; }
+            100% { transform: scale(0.95); opacity: 1; }
+        }
+        
+        .code-block {
+            background: #1e293b;
+            border-radius: 8px;
+            position: relative;
+        }
+        
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(220, 38, 38, 0.3);
+        }
+        
+        .verification-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .site-locked {
+            filter: blur(20px);
+            pointer-events: none;
+            user-select: none;
+        }
+        
+        /* Disable all buttons when site is locked */
+        .site-locked button,
+        .site-locked input[type="button"],
+        .site-locked input[type="submit"],
+        .site-locked a:not(.exception-link) {
+            pointer-events: none !important;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-slate-100 min-h-screen">
+    
+    <!-- Verification Required Overlay - Shows on Every Visit -->
+    <div id="verification-overlay" class="verification-overlay">
+        <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl shadow-2xl p-8 sm:p-12 max-w-md mx-4 border-4 border-red-600">
+            <div class="text-center mb-8">
+                <div class="w-20 h-20 bg-red-600 rounded-full flex items-center justify-center mx-auto mb-4 pulse-ring">
+                    <i class="fas fa-shield-alt text-white text-3xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-white mb-2">Enhanced ExploitZ3r0BOT</h2>
+                <p class="text-red-400 text-sm font-medium">by Riste aka ExploitZ3r0</p>
+                <div class="mt-4 bg-red-900 bg-opacity-30 rounded-lg p-3">
+                    <p class="text-red-200 text-sm font-bold">
+                        <i class="fas fa-exclamation-triangle mr-2"></i>
+                        VERIFICATION REQUIRED
+                    </p>
+                </div>
+            </div>
+            
+            <div class="bg-slate-800 rounded-xl p-6 mb-6">
+                <p class="text-white text-center mb-6 font-medium">
+                    Verify you're human to access this site
+                </p>
+                
+                <!-- Captcha Widget in Popup -->
+                <div id="popup-captcha-widget" class="flex items-center justify-center p-4 bg-slate-700 rounded-lg border-2 border-slate-600">
+                    <div id="popup-captcha-checkbox" class="flex items-center space-x-3 cursor-pointer checkbox-scale" onclick="handlePopupCaptchaClick()">
+                        <div id="popup-checkbox-box" class="w-7 h-7 border-2 border-slate-400 rounded bg-white flex items-center justify-center hover:border-red-600 transition-colors">
+                            <i id="popup-checkbox-icon" class="hidden"></i>
+                            <div id="popup-checkbox-spinner" class="hidden spinner"></div>
+                        </div>
+                        <span id="popup-checkbox-text" class="text-sm font-medium text-white">I'm not a robot</span>
+                    </div>
+                    <div class="ml-auto">
+                        <div class="text-right">
+                            <div class="text-xs font-bold text-red-400">ExploitZ3r0BOT</div>
+                            <div class="text-[10px] text-slate-400">Protection</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-yellow-900 bg-opacity-30 border border-yellow-700 rounded-lg p-4">
+                <p class="text-yellow-200 text-xs text-center">
+                    <i class="fas fa-lock mr-1"></i>
+                    This site requires verification on every visit for security.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Blocked Overlay -->
+    <div id="blocked-overlay" class="hidden blocked-overlay">
+        <div class="text-center px-4 max-w-2xl">
+            <div class="pulse-ring mb-8">
+                <div class="w-32 h-32 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto">
+                    <i class="fas fa-ban text-white text-6xl"></i>
+                </div>
+            </div>
+            <h2 class="text-5xl font-bold text-white mb-4">ExploitZ3r0BOT Blocked You</h2>
+            <p class="text-2xl text-red-100 mb-8" id="block-reason">Suspicious Bot Behavior Detected</p>
+            <div class="bg-white bg-opacity-10 rounded-xl p-6 mb-8 backdrop-blur-sm">
+                <p class="text-white text-lg leading-relaxed mb-4">
+                    Your activity has been flagged as potentially automated or suspicious.
+                </p>
+                <ul class="text-red-100 text-left space-y-2 max-w-md mx-auto">
+                    <li><i class="fas fa-times-circle mr-2"></i> Rapid clicking detected</li>
+                    <li><i class="fas fa-times-circle mr-2"></i> No mouse movement</li>
+                    <li><i class="fas fa-times-circle mr-2"></i> Suspicious timing patterns</li>
+                    <li><i class="fas fa-times-circle mr-2"></i> Automated behavior indicators</li>
+                </ul>
+            </div>
+            <div class="bg-white rounded-xl p-6 shadow-2xl">
+                <p class="text-slate-900 font-bold text-xl mb-3">
+                    <i class="fas fa-sync-alt mr-2 text-red-600"></i>
+                    To Regain Access:
+                </p>
+                <p class="text-slate-700 text-lg mb-4">
+                    Reload this page and verify you're human
+                </p>
+                <button onclick="location.reload()" class="px-8 py-4 bg-red-600 text-white rounded-lg font-bold text-lg hover:bg-red-700 transition-all transform hover:scale-105 exception-link">
+                    <i class="fas fa-redo mr-2"></i>
+                    Reload Page Now
+                </button>
+            </div>
+            <p class="text-white text-sm mt-6 opacity-75">
+                Block ID: #<span id="block-id"></span> | Timestamp: <span id="block-time"></span>
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Content (Locked Until Verified) -->
+    <div id="site-content" class="site-locked">
+        <!-- Header -->
+        <header class="bg-white border-b border-slate-200">
+            <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-red-600 to-red-800 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-shield-alt text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-bold text-slate-900">Enhanced ExploitZ3r0BOT</h1>
+                            <p class="text-xs text-red-600">by Riste aka ExploitZ3r0</p>
+                        </div>
+                    </div>
+                    <a href="#implementation" class="hidden sm:inline-flex items-center px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors font-medium exception-link">
+                        <i class="fas fa-code mr-2"></i>
+                        Get Code
+                    </a>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center px-4 py-2 bg-red-100 text-red-700 rounded-full text-sm font-medium mb-6">
+                    <i class="fas fa-ban mr-2"></i>
+                    Mandatory Verification on Every Visit
+                </div>
+                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 mb-6">
+                    Enhanced ExploitZ3r0BOT Protection<br/>
+                    <span class="text-red-600">Full Site Lockdown System</span>
+                </h2>
+                <p class="text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                    Every visitor must verify before accessing any site content. Advanced behavioral detection with mandatory popup on every visit. All buttons and links disabled until verified. Created by Riste aka ExploitZ3r0.
+                </p>
+            </div>
+
+            <!-- Live Demo -->
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-2xl shadow-xl p-8 sm:p-12 border border-slate-200">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-8 text-center">
+                        <i class="fas fa-flask mr-2 text-red-600"></i>
+                        Live Demo - Try Acting Like a Bot!
+                    </h3>
+                    
+                    <div class="bg-yellow-50 border border-yellow-300 rounded-lg p-4 mb-6">
+                        <p class="text-sm text-yellow-800">
+                            <i class="fas fa-exclamation-triangle mr-2"></i>
+                            <strong>Test it:</strong> Try clicking the checkbox multiple times rapidly, or don't move your mouse, or click too fast - you'll be blocked from the page! All buttons are currently disabled until you verify.
+                        </p>
+                    </div>
+                    
+                    <!-- Demo Form -->
+                    <div class="max-w-md mx-auto space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Email</label>
+                            <input type="email" placeholder="your@email.com" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition-all"/>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Password</label>
+                            <input type="password" placeholder="••••••••" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition-all"/>
+                        </div>
+                        
+                        <!-- Demo Captcha Widget -->
+                        <div id="captcha-widget" class="flex items-center justify-center p-4 bg-slate-50 rounded-lg border-2 border-slate-200">
+                            <div id="captcha-checkbox" class="flex items-center space-x-3 cursor-pointer checkbox-scale" onclick="handleCaptchaClick()">
+                                <div id="checkbox-box" class="w-7 h-7 border-2 border-slate-400 rounded bg-white flex items-center justify-center hover:border-red-600 transition-colors">
+                                    <i id="checkbox-icon" class="hidden"></i>
+                                    <div id="checkbox-spinner" class="hidden spinner"></div>
+                                </div>
+                                <span id="checkbox-text" class="text-sm font-medium text-slate-700">I'm not a robot</span>
+                            </div>
+                            <div class="ml-auto">
+                                <div class="text-right">
+                                    <div class="text-xs font-bold text-red-700">ExploitZ3r0BOT</div>
+                                    <div class="text-[10px] text-slate-500">by Riste</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button id="submit-btn" disabled class="w-full py-3 bg-slate-300 text-slate-500 rounded-lg font-semibold cursor-not-allowed transition-all">
+                            Sign In
+                        </button>
+                        
+                        <p class="text-xs text-center text-slate-500">
+                            <i class="fas fa-info-circle mr-1"></i>
+                            Move your mouse normally and click the checkbox once
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <h3 class="text-3xl font-bold text-slate-900 text-center mb-12">
+                Enhanced Protection Features
+            </h3>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-slate-200 hover:shadow-xl transition-shadow">
+                    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-lock text-red-600 text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-2">Mandatory Popup</h4>
+                    <p class="text-slate-600">Verification required on every visit. No access until verified.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-slate-200 hover:shadow-xl transition-shadow">
+                    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-ban text-red-600 text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-2">Full Button Lockdown</h4>
+                    <p class="text-slate-600">All buttons, links and form elements disabled until user verification.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-slate-200 hover:shadow-xl transition-shadow">
+                    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-robot text-red-600 text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-2">Behavioral Analysis</h4>
+                    <p class="text-slate-600">Tracks mouse movement, click patterns, timing, and interaction speed to detect bots.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-slate-200 hover:shadow-xl transition-shadow">
+                    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-mobile-alt text-red-600 text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-2">Mobile Friendly</h4>
+                    <p class="text-slate-600">Fully responsive design works perfectly on all devices and screen sizes.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-slate-200 hover:shadow-xl transition-shadow">
+                    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-code text-red-600 text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-2">Easy Integration</h4>
+                    <p class="text-slate-600">Copy and paste HTML code by Riste. No API keys or complex setup required.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-slate-200 hover:shadow-xl transition-shadow">
+                    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-dollar-sign text-red-600 text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-2">100% Free</h4>
+                    <p class="text-slate-600">No hidden costs, no API limits. Free forever and open source.</p>
+                </div>
+            </div>
+        </section>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <h3 class="text-3xl font-bold text-slate-900 text-center mb-12">
+                Frequently Asked Questions
+            </h3>
+            
+            <div class="space-y-4">
+                <details class="bg-white rounded-lg shadow-md border border-slate-200 p-6 group">
+                    <summary class="font-bold text-slate-900 cursor-pointer flex items-center justify-between">
+                        Does the popup appear on every visit?
+                        <i class="fas fa-chevron-down text-slate-400 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <p class="text-slate-600 mt-4 leading-relaxed">
+                        Yes! ExploitZ3r0BOT shows a mandatory verification popup on every single page load. Users cannot access your site content or click any buttons until they complete the captcha. The site content is completely locked and blurred until verification is successful.
+                    </p>
+                </details>
+                
+                <details class="bg-white rounded-lg shadow-md border border-slate-200 p-6 group">
+                    <summary class="font-bold text-slate-900 cursor-pointer flex items-center justify-between">
+                        What triggers a block?
+                        <i class="fas fa-chevron-down text-slate-400 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <p class="text-slate-600 mt-4 leading-relaxed">
+                        Multiple factors trigger blocking: clicking more than 3 times, clicking too fast (under 800ms), no mouse movement, extended inactivity with page focus, and other suspicious behavioral patterns that indicate automated access.
+                    </p>
+                </details>
+                
+                <details class="bg-white rounded-lg shadow-md border border-slate-200 p-6 group">
+                    <summary class="font-bold text-slate-900 cursor-pointer flex items-center justify-between">
+                        Will real users get blocked?
+                        <i class="fas fa-chevron-down text-slate-400 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <p class="text-slate-600 mt-4 leading-relaxed">
+                        Real users who interact normally will never be blocked. The detection thresholds are designed to catch bots while allowing normal human behavior. If someone does get blocked, they simply reload the page and verify normally.
+                    </p>
+                </details>
+                
+                <details class="bg-white rounded-lg shadow-md border border-slate-200 p-6 group">
+                    <summary class="font-bold text-slate-900 cursor-pointer flex items-center justify-between">
+                        Can I customize the verification popup?
+                        <i class="fas fa-chevron-down text-slate-400 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <p class="text-slate-600 mt-4 leading-relaxed">
+                        Yes! The popup HTML is fully customizable. You can modify the styles, colors, text, and even add your own branding to match your site's design. The code is clean and well-commented.
+                    </p>
+                </details>
+                
+                <details class="bg-white rounded-lg shadow-md border border-slate-200 p-6 group">
+                    <summary class="font-bold text-slate-900 cursor-pointer flex items-center justify-between">
+                        How does the button lockdown work?
+                        <i class="fas fa-chevron-down text-slate-400 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <p class="text-slate-600 mt-4 leading-relaxed">
+                        Our enhanced version adds CSS rules that disable pointer events for all buttons, links, and form elements when the site is locked. Only after successful verification are these elements enabled. You can add the "exception-link" class to any element that should remain clickable even when the site is locked.
+                    </p>
+                </details>
+            </div>
+        </section>
+                        </div>
+                    </div>
+                        
+                    <div class="bg-blue-900 bg-opacity-30 border border-blue-700 rounded-lg p-6">
+                        <h3 class="text-lg font-bold text-white mb-3">
+                            <i class="fas fa-bolt mr-2"></i>
+                            Simple Installation
+                        </h3>
+                        <p class="text-blue-200 mb-4">
+                            Add this single line of code to the &lt;head&gt; section of your HTML:
+                        </p>
+                        <div class="code-block relative bg-slate-900 rounded-lg p-4">
+                            <pre class="text-slate-200 overflow-x-auto">&lt;script src="https://exploitz3r0bot.netlify.app/exploitz3r0bot.js"&gt;&lt;/script&gt;</pre>
+                            <button onclick="copyDownloadCode(this)" class="absolute top-4 right-4 px-3 py-1 bg-slate-700 text-white text-xs rounded hover:bg-slate-600 flex items-center copy-button">
+                                <i class="fas fa-copy mr-1"></i> Copy
+                            </button>
+                        </div>
+                        <p class="text-blue-200 text-sm mt-3">
+                            <i class="fas fa-info-circle mr-2"></i>
+                            That's it! Your website is now protected with military-grade bot detection.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer class="bg-slate-900 text-slate-300 mt-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="grid md:grid-cols-3 gap-8 mb-8">
+                    <div>
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="w-10 h-10 bg-gradient-to-br from-red-600 to-red-800 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-shield-alt text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold text-xl">Enhanced ExploitZ3r0BOT</h4>
+                                <p class="text-xs text-red-400">by Riste aka ExploitZ3r0</p>
+                            </div>
+                        </div>
+                        <p class="text-sm leading-relaxed">
+                            Enhanced free, open-source mandatory verification system. Full site lockdown with button disabling. Popup on every visit, complete site protection.
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h5 class="text-white font-bold mb-4">Quick Links</h5>
+                        <ul class="space-y-2 text-sm">
+                            <li><a href="#" class="hover:text-white transition-colors exception-link">Documentation</a></li>
+                            <li><a href="#implementation" class="hover:text-white transition-colors exception-link">Get Code</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors exception-link">GitHub Repository</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors exception-link">Report Issues</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h5 class="text-white font-bold mb-4">Resources</h5>
+                        <ul class="space-y-2 text-sm">
+                            <li><a href="#" class="hover:text-white transition-colors exception-link">API Documentation</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors exception-link">Examples & Demos</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors exception-link">Community Forum</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors exception-link">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="border-t border-slate-800 pt-8 flex flex-col sm:flex-row justify-between items-center text-sm">
+                    <p>© ExploitZ3r0BOT by Riste aka ExploitZ3r0.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Lock site content on load
+        document.addEventListener('DOMContentLoaded', function() {
+            document.body.style.overflow = 'hidden';
+        });
+        
+        let popupVerified = false;
+        let verificationState = 'idle';
+        let mouseMovements = 0;
+        let clickCount = 0;
+        let startTime = Date.now();
+        let isBlocked = false;
+        
+        // Track mouse movement for bot detection
+        document.addEventListener('mousemove', function() {
+            mouseMovements++;
+        });
+        
+        function handlePopupCaptchaClick() {
+            if (popupVerified) return;
+            if (verificationState === 'checking') return;
+            if (isBlocked) return;
+            
+            clickCount++;
+            const elapsed = Date.now() - startTime;
+            const checkboxBox = document.getElementById('popup-checkbox-box');
+            const checkboxIcon = document.getElementById('popup-checkbox-icon');
+            const checkboxSpinner = document.getElementById('popup-checkbox-spinner');
+            const checkboxText = document.getElementById('popup-checkbox-text');
+            
+            // AGGRESSIVE BOT DETECTION
+            if (clickCount > 3) {
+                blockUserFromSite('Rapid Multiple Clicks Detected');
+                return;
+            }
+            
+            if (mouseMovements < 10 && elapsed > 2000) {
+                blockUserFromSite('No Mouse Movement Detected');
+                return;
+            }
+            
+            if (elapsed < 800) {
+                blockUserFromSite('Clicked Too Fast - Bot Suspected');
+                return;
+            }
+            
+            verificationState = 'checking';
+            
+            checkboxIcon.classList.add('hidden');
+            checkboxSpinner.classList.remove('hidden');
+            
+            const preClickMovements = mouseMovements;
+            
+            setTimeout(() => {
+                const movementDuringCheck = mouseMovements - preClickMovements;
+                
+                if (movementDuringCheck === 0 && elapsed > 3000) {
+                    blockUserFromSite('No Activity During Verification');
+                    return;
+                }
+                
+                // Passed all checks - unlock site
+                popupVerified = true;
+                verificationState = 'verified';
+                
+                checkboxSpinner.classList.add('hidden');
+                checkboxBox.classList.remove('border-slate-400');
+                checkboxBox.classList.add('bg-green-500', 'border-green-500');
+                checkboxIcon.classList.remove('hidden');
+                checkboxIcon.innerHTML = '<svg class="checkmark-animation" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+                checkboxText.textContent = 'Verified!';
+                checkboxText.classList.add('text-green-400', 'font-bold');
+                
+                // Hide overlay and unlock site
+                setTimeout(() => {
+                    document.getElementById('verification-overlay').style.display = 'none';
+                    document.getElementById('site-content').classList.remove('site-locked');
+                    document.body.style.overflow = 'auto';
+                    
+                    console.log('✓ Enhanced ExploitZ3r0BOT: Site Unlocked by Riste aka ExploitZ3r0');
+                }, 800);
+            }, 1500);
+        }
+        
+        function handleCaptchaClick() {
+            if (verificationState === 'verified') return;
+            if (verificationState === 'checking') return;
+            if (isBlocked) return;
+            
+            clickCount++;
+            const elapsed = Date.now() - startTime;
+            const checkboxBox = document.getElementById('checkbox-box');
+            const checkboxIcon = document.getElementById('checkbox-icon');
+            const checkboxSpinner = document.getElementById('checkbox-spinner');
+            const checkboxText = document.getElementById('checkbox-text');
+            
+            // AGGRESSIVE BOT DETECTION
+            if (clickCount > 3) {
+                blockUserFromSite('Rapid Multiple Clicks Detected');
+                return;
+            }
+            
+            if (mouseMovements < 10 && elapsed > 2000) {
+                blockUserFromSite('No Mouse Movement Detected');
+                return;
+            }
+            
+            if (elapsed < 800) {
+                blockUserFromSite('Clicked Too Fast - Bot Suspected');
+                return;
+            }
+            
+            if (elapsed > 30000 && mouseMovements < 50) {
+                blockUserFromSite('Suspicious Delay Pattern');
+                return;
+            }
+            
+            verificationState = 'checking';
+            
+            checkboxIcon.classList.add('hidden');
+            checkboxSpinner.classList.remove('hidden');
+            
+            const preClickMovements = mouseMovements;
+            
+            setTimeout(() => {
+                const movementDuringCheck = mouseMovements - preClickMovements;
+                
+                if (movementDuringCheck === 0 && elapsed > 3000) {
+                    blockUserFromSite('No Activity During Verification');
+                    return;
+                }
+                
+                showVerified();
+            }, 1500);
+        }
+        
+        function showVerified() {
+            verificationState = 'verified';
+            const checkboxBox = document.getElementById('checkbox-box');
+            const checkboxIcon = document.getElementById('checkbox-icon');
+            const checkboxSpinner = document.getElementById('checkbox-spinner');
+            const checkboxText = document.getElementById('checkbox-text');
+            const submitBtn = document.getElementById('submit-btn');
+            
+            checkboxSpinner.classList.add('hidden');
+            checkboxBox.classList.remove('border-slate-400');
+            checkboxBox.classList.add('bg-green-500', 'border-green-500');
+            checkboxIcon.classList.remove('hidden');
+            checkboxIcon.innerHTML = '<svg class="checkmark-animation" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+            checkboxText.textContent = 'Verified!';
+            checkboxText.classList.add('text-green-600', 'font-bold');
+            
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('bg-slate-300', 'text-slate-500', 'cursor-not-allowed');
+            submitBtn.classList.add('bg-red-600', 'text-white', 'hover:bg-red-700', 'cursor-pointer');
+        }
+        
+        function blockUserFromSite(reason) {
+            if (isBlocked) return;
+            isBlocked = true;
+            
+            const overlay = document.getElementById('blocked-overlay');
+            const blockId = 'BLK-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+            const blockTime = new Date().toLocaleString();
+            
+            document.getElementById('block-id').textContent = blockId;
+            document.getElementById('block-time').textContent = blockTime;
+            document.getElementById('block-reason').textContent = reason;
+            
+            document.getElementById('captcha-widget').classList.add('shake');
+            
+            setTimeout(() => {
+                overlay.classList.remove('hidden');
+            }, 500);
+            
+            console.warn(`🚫 Enhanced ExploitZ3r0BOT BLOCKED USER | Reason: ${reason} | ID: ${blockId} | Time: ${blockTime}`);
+        }
+        
+        setInterval(() => {
+            if (isBlocked || verificationState === 'verified') return;
+            
+            const elapsed = Date.now() - startTime;
+            
+            if (elapsed > 60000 && mouseMovements < 20 && document.hasFocus()) {
+                blockUserFromSite('Extended Inactivity - Possible Bot');
+            }
+        }, 10000);
+        
+        function copyCode() {
+            const code = document.getElementById('embed-code').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                const btn = document.getElementById('copy-btn-text');
+                btn.innerHTML = '<i class="fas fa-check mr-1"></i> Copied!';
+                setTimeout(() => {
+                    btn.textContent = 'Copy Code';
+                }, 2000);
+            });
+        }
+        
+        function copyDownloadCode(button) {
+            const code = '<script src="exploitz3r0bot.min.js"><\/script>';
+            navigator.clipboard.writeText(code).then(() => {
+                const originalText = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-check mr-1"></i> Copied!';
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                }, 2000);
+            });
+        }
+        
+        // Global callback function that gets called when verification is successful
+        function onExploitZ3r0Verified() {
+            console.log('✓ ExploitZ3r0BOT: Verified! Site unlocked.');
+            // You can add custom code here to enable additional functionality
+            // after the user has been verified
+        }
+        
+        // Ensure all CAPTCHA widgets are properly initialized when the DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize popup CAPTCHA
+            const popupCaptchaCheckbox = document.getElementById('popup-captcha-checkbox');
+            if (popupCaptchaCheckbox) {
+                popupCaptchaCheckbox.onclick = handlePopupCaptchaClick;
+            }
+    
+            // Initialize demo CAPTCHA
+            const demoCaptchaCheckbox = document.getElementById('captcha-checkbox');
+            if (demoCaptchaCheckbox) {
+                demoCaptchaCheckbox.onclick = handleCaptchaClick;
+            }
+    
+            // Make sure the submit button has the correct initial state
+            const submitBtn = document.getElementById('submit-btn');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+            }
+        });
+    </script>
+</body>
+</html>
